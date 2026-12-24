@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dinbhar planner</title>
 <meta name="claude:search" content="Dinbhar is a personal day planner with a calendar, to-dos, habits, goals, a rupee budget and a mood journal. You type a line and it is filed in the right place, or Claude sorts a messy note into changes you approve. It is marigold and maroon, with a sun crossing a rooftop skyline and the day's events along its path. Clouds, birds and a kite drift across it, and each habit is a potted plant that grows and blooms. There is a glass to fill, a flower to breathe with, a moon to drag for sleep and a tree of the year. Also called a life planner, habit tracker or daily organiser.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#4a1030">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f1d);--ink:light-dark(#3b0d27,#fbe9d3);--mute:light-dark(#76505f,#c3a3b4);--line:light-dark(#ecdde3,#432a45);--soft:light-dark(#fdf1f4,#2a182c);--band:light-dark(#ffb81c,#3a1440);--roof:light-dark(#4a1030,#12080f);--sun:light-dark(#fff6d8,#ffb81c);--pink:light-dark(#c2185b,#ff86ad);--btn:light-dark(#4a1030,#ffb81c);--btnink:light-dark(#fff,#2b0a1d)}
@@ -605,5 +609,6 @@ setInterval(()=>{if(!ready)return;const t=today();if(t!==shown){if(sel===shown)s
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value}));hot?.ready?.(d=>{if(d?.q){$('q').value=d.q;if(ready)preview()}});
 route();boot();
 </script>
+<script>navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
